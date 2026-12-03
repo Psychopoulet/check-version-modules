@@ -181,6 +181,84 @@ describe("sortDeps", () => {
 
     });
 
+    it("should sort a dev dependency before an optional dependency when the dev dependency is listed first", () => {
+
+        const data = [
+            {
+                "dev": true,
+                "optional": false,
+                "overrides": false,
+                "name": "dev-dep",
+                "version": "1.0.0"
+            },
+            {
+                "dev": false,
+                "optional": true,
+                "overrides": false,
+                "name": "optional-dep",
+                "version": "1.0.0"
+            }
+        ];
+
+        const sorted = sortDeps(data);
+
+        strictEqual(sorted[0].name, "dev-dep");
+        strictEqual(sorted[1].name, "optional-dep");
+
+    });
+
+    it("should sort a dev dependency before an overrides dependency when the dev dependency is listed first", () => {
+
+        const data = [
+            {
+                "dev": true,
+                "optional": false,
+                "overrides": false,
+                "name": "dev-dep",
+                "version": "1.0.0"
+            },
+            {
+                "dev": false,
+                "optional": false,
+                "overrides": true,
+                "name": "overrides-dep",
+                "version": "1.0.0"
+            }
+        ];
+
+        const sorted = sortDeps(data);
+
+        strictEqual(sorted[0].name, "dev-dep");
+        strictEqual(sorted[1].name, "overrides-dep");
+
+    });
+
+    it("should sort an optional dependency before an overrides dependency when the overrides dependency is listed first", () => {
+
+        const data = [
+            {
+                "dev": false,
+                "optional": false,
+                "overrides": true,
+                "name": "overrides-dep",
+                "version": "1.0.0"
+            },
+            {
+                "dev": false,
+                "optional": true,
+                "overrides": false,
+                "name": "optional-dep",
+                "version": "1.0.0"
+            }
+        ];
+
+        const sorted = sortDeps(data);
+
+        strictEqual(sorted[0].name, "optional-dep");
+        strictEqual(sorted[1].name, "overrides-dep");
+
+    });
+
     it("should test same package", () => {
 
         const data = [
