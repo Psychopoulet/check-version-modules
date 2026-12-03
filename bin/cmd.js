@@ -74,6 +74,13 @@ Promise.resolve().then(() => {
                         options.optional = false;
                     break;
 
+                    case "--overrides":
+                        options.overrides = true;
+                    break;
+                    case "--no-overrides":
+                        options.overrides = false;
+                    break;
+
                     case "--npmrcFile":
 
                         if (i + 1 < ARGS.length && !String(ARGS[i + 1]).startsWith("--")) {
