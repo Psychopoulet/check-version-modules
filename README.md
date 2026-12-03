@@ -21,7 +21,7 @@ $ bun add check-version-modules
 
 ## Features
 
-  * Extract package's dependencies / dev dependencies / optional dependencies
+  * Extract package's dependencies / dev dependencies / optional dependencies / overrides
   * source can be a package.json file (with any name) or directly a package content
   * Extract their versions
   * Compare them to the latest package's version
@@ -59,6 +59,7 @@ interface iOptions {
   "failAtPatch"?: boolean; // default: false => if no pattern, used for the returned boolean
   "dev"?: boolean; // default: true => analyze dev deps too
   "optional"?: boolean; // default: true => analyze optional deps too
+  "overrides"?: boolean; // default: true => analyze overrides too
   "npmrcFile"?: string; // default: "" => specify a npm configuration file (for private repositories)
 }
 
@@ -76,9 +77,10 @@ interface iResult extends iDep {
 interface iDep {
     "dev": boolean;
     "optional": boolean;
+    "overrides": boolean;
     "name": string;
     "version": string;
-    "path": string;
+    "path": string; // overrides entries use "overrides/<name>"
 }
 ```
 
@@ -94,6 +96,8 @@ interface iDep {
   * ``` --no-dev ``` => dev = false
   * ``` --optional ``` => optional = true
   * ``` --no-optional ``` => optional = false
+  * ``` --overrides ``` => overrides = true
+  * ``` --no-overrides ``` => overrides = false
   * ``` --npmrcFile ``` => npmrcFile = next arg
   * ``` --file ``` => specify analyzed file with next argument, if not set analyze the "package.json" in the working directory
 
