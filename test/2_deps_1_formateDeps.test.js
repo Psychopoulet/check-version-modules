@@ -28,7 +28,7 @@ describe("formateDeps", () => {
 
         it("should format dependencies only when dev and optional are disabled", () => {
 
-            const formated = formateDeps(data, false, false);
+            const formated = formateDeps(data, false, false, false);
 
             strictEqual(formated instanceof Array, true);
             strictEqual(formated.length, 1);
@@ -43,7 +43,7 @@ describe("formateDeps", () => {
 
         it("should format dependencies and devDependencies when dev is enabled", () => {
 
-            const formated = formateDeps(data, true, false);
+            const formated = formateDeps(data, true, false, false);
 
             strictEqual(formated instanceof Array, true);
             strictEqual(formated.length, 9);
@@ -66,7 +66,7 @@ describe("formateDeps", () => {
 
         it("should format dependencies and optionalDependencies when optional is enabled", () => {
 
-            const formated = formateDeps(data, false, true);
+            const formated = formateDeps(data, false, true, false);
 
             strictEqual(formated instanceof Array, true);
             strictEqual(formated.length, 2);
@@ -85,7 +85,7 @@ describe("formateDeps", () => {
 
         it("should format all dependency kinds with default options (dev and optional enabled)", () => {
 
-            const formated = formateDeps(data, true, true);
+            const formated = formateDeps(data, true, true, false);
 
             strictEqual(formated instanceof Array, true);
             strictEqual(formated.length, 10);
@@ -110,7 +110,7 @@ describe("formateDeps", () => {
 
         it("should return an empty array for an empty package", () => {
 
-            const formated = formateDeps({}, false, false);
+            const formated = formateDeps({}, false, false, false);
 
             strictEqual(formated instanceof Array, true);
             strictEqual(formated.length, 0);
@@ -125,7 +125,7 @@ describe("formateDeps", () => {
                 }
             };
 
-            const formated = formateDeps(packageData, false, false);
+            const formated = formateDeps(packageData, false, false, false);
 
             strictEqual(formated.length, 0);
 
@@ -139,7 +139,7 @@ describe("formateDeps", () => {
                 }
             };
 
-            const formated = formateDeps(packageData, false, false);
+            const formated = formateDeps(packageData, false, false, false);
 
             strictEqual(formated.length, 0);
 
@@ -153,7 +153,7 @@ describe("formateDeps", () => {
                 }
             };
 
-            const formated = formateDeps(packageData, false, true);
+            const formated = formateDeps(packageData, false, true, false);
 
             strictEqual(formated.length, 1);
             strictEqual(formated[0].name, "colors");
@@ -170,7 +170,7 @@ describe("formateDeps", () => {
                 }
             };
 
-            const formated = formateDeps(packageData, true, false);
+            const formated = formateDeps(packageData, true, false, false);
 
             strictEqual(formated.length, 1);
             strictEqual(formated[0].name, "mocha");
@@ -193,12 +193,80 @@ describe("formateDeps", () => {
                 }
             };
 
-            const formated = formateDeps(packageData, true, true);
+            const formated = formateDeps(packageData, true, true, false);
 
             strictEqual(formated.length, 3);
             strictEqual(formated[0].name, "semver");
             strictEqual(formated[1].name, "mocha");
             strictEqual(formated[2].name, "colors");
+
+        });
+
+    });
+
+    describe("with overrides", () => {
+
+        it("should ignore overrides when the flag is disabled", () => {
+
+            const packageData = {
+                "overrides": {
+                    "foo": "1.0.0"
+                }
+            };
+
+            const formated = formateDeps(packageData, false, false, false);
+
+            strictEqual(formated.length, 0);
+
+        });
+
+        it("should format only overrides when the flag is enabled", () => {
+
+            const packageData = {
+                "overrides": {
+                    "@scope/pkg": "1.2.3"
+                }
+            };
+
+            const formated = formateDeps(packageData, false, false, true);
+
+            strictEqual(formated.length, 1);
+            strictEqual(formated[0].name, "@scope/pkg");
+            strictEqual(formated[0].version, "1.2.3");
+            strictEqual(formated[0].dev, false);
+            strictEqual(formated[0].optional, false);
+            strictEqual(formated[0].overrides, true);
+            strictEqual(formated[0].path, "overrides/@scope/pkg");
+
+        });
+
+        it("should append overrides after the other sections", () => {
+
+            const packageData = {
+                "dependencies": {
+                    "semver": "7.8.1"
+                },
+                "devDependencies": {
+                    "mocha": "11.7.6"
+                },
+                "optionalDependencies": {
+                    "colors": "1.4.0"
+                },
+                "overrides": {
+                    "foo": "1.0.0"
+                }
+            };
+
+            const formated = formateDeps(packageData, true, true, true);
+
+            strictEqual(formated.length, 4);
+            strictEqual(formated[0].name, "semver");
+            strictEqual(formated[0].overrides, false);
+            strictEqual(formated[1].name, "mocha");
+            strictEqual(formated[2].name, "colors");
+            strictEqual(formated[3].name, "foo");
+            strictEqual(formated[3].path, "overrides/foo");
+            strictEqual(formated[3].overrides, true);
 
         });
 
