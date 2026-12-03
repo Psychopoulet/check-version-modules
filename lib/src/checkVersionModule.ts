@@ -26,6 +26,7 @@
         "failAtPatch"?: boolean;
         "dev"?: boolean;
         "optional"?: boolean;
+        "overrides"?: boolean;
         "npmrcFile"?: string;
     }
 
@@ -35,6 +36,7 @@
         "failAtPatch": boolean;
         "dev": boolean;
         "optional": boolean;
+        "overrides": boolean;
         "npmrcFile": string;
     }
 
