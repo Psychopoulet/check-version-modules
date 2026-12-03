@@ -52,7 +52,7 @@
   ],
   "packageManager": "bun@1.4.5",
   "engines": {
-    "node": ">=24.22.3",
+    "node": ">=24.23.0",
     "bun": ">=1.4.5"
   },
 
@@ -62,12 +62,12 @@
   "devDependencies": {
     "@types/node": "26.6.11",
     "@types/semver": "7.8.0",
-    "check-node-engine": "1.2.1",
+    "check-node-engine": "1.2.2",
     "eslint-plugin-personnallinter": "git+ssh://git@github.com/Psychopoulet/eslint-plugin-personnallinter",
     "husky": "9.1.7",
     "rimraf": "6.1.4",
     "typescript": "6.0.3",
-    "used-deps-analyzer": "0.4.1"
+    "used-deps-analyzer": "0.4.2"
   },
   "optionalDependencies": {
     "colors": "1.4.0"

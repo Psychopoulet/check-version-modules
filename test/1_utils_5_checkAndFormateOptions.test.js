@@ -21,6 +21,7 @@ describe("checkAndFormateOptions", () => {
             strictEqual(options.failAtPatch, false);
             strictEqual(options.dev, true);
             strictEqual(options.optional, true);
+            strictEqual(options.overrides, true);
             strictEqual(options.npmrcFile, "");
 
         });
@@ -88,6 +89,24 @@ describe("checkAndFormateOptions", () => {
 
             strictEqual(typeof err, "object");
             strictEqual(err instanceof Error, true);
+
+            done();
+
+        });
+
+    });
+
+    it("should test with wrong overrides", (done) => {
+
+        checkAndFormateOptions({
+            "overrides": "test"
+        }).then(() => {
+            done(new Error("There is no generated Error"));
+        }).catch((err) => {
+
+            strictEqual(typeof err, "object");
+            strictEqual(err instanceof TypeError, true);
+            strictEqual(err.message, "\"data\" parameter is not a boolean");
 
             done();
 

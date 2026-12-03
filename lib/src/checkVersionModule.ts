@@ -26,6 +26,7 @@
         "failAtPatch"?: boolean;
         "dev"?: boolean;
         "optional"?: boolean;
+        "overrides"?: boolean;
         "npmrcFile"?: string;
     }
 
@@ -35,6 +36,7 @@
         "failAtPatch": boolean;
         "dev": boolean;
         "optional": boolean;
+        "overrides": boolean;
         "npmrcFile": string;
     }
 
@@ -70,7 +72,7 @@ export default function checkVersionModule (source: string | tPackageType, opts?
 
         }).then((packageData: tPackageType): iDep[] => {
 
-            return formateDeps(packageData, options.dev, options.optional);
+            return formateDeps(packageData, options.dev, options.optional, options.overrides);
 
         }).then((dependencies: iDep[]): iDep[] => {
 

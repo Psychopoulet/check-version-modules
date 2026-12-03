@@ -18,6 +18,7 @@
         "failAtPatch": false,
         "dev": true,
         "optional": true,
+        "overrides": true,
         "npmrcFile": ""
     };
 
@@ -32,6 +33,7 @@ export default function checkAndFormateOptions (options: iOptions = DEFAULT_OPTI
         options.failAtPatch = "undefined" === typeof options.failAtPatch ? DEFAULT_OPTIONS.failAtPatch : options.failAtPatch;
         options.dev = "undefined" === typeof options.dev ? DEFAULT_OPTIONS.dev : options.dev;
         options.optional = "undefined" === typeof options.optional ? DEFAULT_OPTIONS.optional : options.optional;
+        options.overrides = "undefined" === typeof options.overrides ? DEFAULT_OPTIONS.overrides : options.overrides;
         options.npmrcFile = "undefined" === typeof options.npmrcFile ? DEFAULT_OPTIONS.npmrcFile : options.npmrcFile;
 
         return checkBoolean(options.failAtMajor);
@@ -51,6 +53,10 @@ export default function checkAndFormateOptions (options: iOptions = DEFAULT_OPTI
     }).then((): Promise<void> => {
 
         return checkBoolean(options.optional);
+
+    }).then((): Promise<void> => {
+
+        return checkBoolean(options.overrides);
 
     }).then((): Promise<void> => {
 
